@@ -250,7 +250,7 @@ function renderOffer(offer, bench, kwh, isPick) {
     '</div>' +
     '<details><summary>[+] FULL DATA NOTES</summary><p>' + offer.notes + '</p>' +
     '<p>Source: <a href="' + offer.source_url + '" rel="noopener">' + offer.source_url + '</a></p></details>' +
-    '<a class="btn" href="#" onclick="return false" aria-disabled="true">[ CHECK THIS OFFER ]</a>' +
+    '<a class="btn" href="#" onclick="return false" aria-disabled="true">[ CHECK THIS OFFER — LINK NOT LIVE YET ]</a>' +
     '<p class="btn-note">Enrollment links are not live yet — we only link offers after they are ZIP-verified and any referral terms are approved and disclosed here.</p>' +
     '</article>';
 }
