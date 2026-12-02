@@ -1,0 +1,23 @@
+{
+  "_note": "Dated statements with windows. app.js applies a credit only while today (America/New_York) is inside [start, end]; index.html elements with data-end-date hide themselves after that date. Edit the dates here, never in code. Added Dec 1, 2026 under Tomas' automation rule replacing the Apr/Oct seasonal reviews.",
+  "credits": [
+    {
+      "id": "hold_harmless",
+      "name": "Hold Harmless credit",
+      "amount": 14.5,
+      "start": "2026-10-01",
+      "end": "2027-09-30",
+      "label": "OCT 2026\u2013SEP 2027",
+      "tariff": "R.I.P.U.C. No. 2304"
+    },
+    {
+      "id": "rggi",
+      "name": "RGGI emergency credit",
+      "amount": 20.45,
+      "start": "2027-01-01",
+      "end": "2027-03-31",
+      "label": "JAN\u2013MAR 2027",
+      "tariff": "R.I.P.U.C. No. 2309"
+    }
+  ]
+}

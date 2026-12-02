@@ -43,9 +43,45 @@
      effectively all RI households). Tariff R.I.P.U.C. No. 2309
      (PUC Docket 26-28-EL).
    Flat monthly amounts, NOT per-kWh. */
-const CREDIT_HOLD_HARMLESS = 14.50;    // $/mo, Oct 2026 – Sep 2027
-const CREDIT_RGGI = 20.45;             // $/mo, Jan–Mar 2027 billing periods
-const CREDIT_COMBINED_JAN_MAR = 34.95; // both credits together, Jan–Mar 2027
+const CREDIT_HOLD_HARMLESS = 14.50;    // FALLBACK only — live values and
+const CREDIT_RGGI = 20.45;             // windows come from
+const CREDIT_COMBINED_JAN_MAR = 34.95; // data/dated_statements.json
+
+/* Dated statements (Dec 1, 2026, Tomás' automation rule): credit amounts
+   and their windows live in data/dated_statements.json. A credit line
+   renders only while today (America/New_York) is inside its window, so
+   expired credits remove themselves — no seasonal review, no manual
+   edit. The constants above are used only if the data file fails to
+   load, and even then the windows below gate them. */
+const CREDIT_WINDOWS = { hold_harmless: ['2026-10-01', '2027-09-30'], rggi: ['2027-01-01', '2027-03-31'] };
+let liveCredits = null; // [{id, amount, label}] active today, from the data file
+function nyToday() {
+  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+}
+function activeCreditsFrom(list) {
+  const t = nyToday();
+  return (list || []).filter(c => c.start <= t && t <= c.end);
+}
+function creditAmounts() {
+  if (liveCredits) {
+    const hh = liveCredits.find(c => c.id === 'hold_harmless');
+    const rg = liveCredits.find(c => c.id === 'rggi');
+    return { hh: hh ? hh.amount : 0, combined: (hh && rg) ? hh.amount + rg.amount : 0,
+             hhLabel: hh ? hh.label : '', combinedLabel: rg ? rg.label : '' };
+  }
+  const t = nyToday();
+  const hhOn = CREDIT_WINDOWS.hold_harmless[0] <= t && t <= CREDIT_WINDOWS.hold_harmless[1];
+  const rgOn = CREDIT_WINDOWS.rggi[0] <= t && t <= CREDIT_WINDOWS.rggi[1];
+  return { hh: hhOn ? CREDIT_HOLD_HARMLESS : 0,
+           combined: (hhOn && rgOn) ? CREDIT_COMBINED_JAN_MAR : 0,
+           hhLabel: 'OCT 2026–SEP 2027', combinedLabel: 'JAN–MAR 2027' };
+}
+function hideExpiredStatements() {
+  const t = nyToday();
+  document.querySelectorAll('[data-end-date]').forEach(el => {
+    if (el.getAttribute('data-end-date') < t) el.style.display = 'none';
+  });
+}
 
 function fmtRate(n) {
   // 17.029 (for example) -> "17.029", 10 -> "10.0", 13.47 -> "13.47"
@@ -190,17 +226,23 @@ function renderBenchmark(bench, kwh) {
 
 function renderSummary(bench, kwh) {
   const gross = monthlySupplyCost(bench, kwh);
-  const afterHH = gross - CREDIT_HOLD_HARMLESS;
-  const afterBoth = gross - CREDIT_COMBINED_JAN_MAR;
-  return rline('DEFAULT SUPPLY (LAST RESORT) @ ' + kwh + ' kWh', fmtMoney(gross) + '/mo', 'hot') +
-    rline('LESS: HOLD HARMLESS CREDIT (OCT 2026–SEP 2027)', '−' + fmtMoney(CREDIT_HOLD_HARMLESS) + '/mo') +
-    rline('DEFAULT AFTER HOLD HARMLESS CREDIT', fmtMoney(afterHH) + '/mo') +
-    rline('LESS: BOTH CREDITS COMBINED, JAN–MAR 2027', '−' + fmtMoney(CREDIT_COMBINED_JAN_MAR) + '/mo') +
-    rline('DEFAULT AFTER BOTH CREDITS, JAN–MAR 2027', fmtMoney(afterBoth) + '/mo') +
-    '<p class="note">&gt; Both credits are CONFIRMED for every Rhode Island household — including ' +
-    'third-party supplier customers — because they sit on the DELIVERY side of the bill ' +
-    '(Tariffs R.I.P.U.C. No. 2304 &amp; No. 2309). They are the same no matter who supplies you, ' +
-    'so supplier savings below stay supply-only and never count them. See WINTER CREDITS.</p>';
+  const c = creditAmounts();
+  let out = rline('DEFAULT SUPPLY (LAST RESORT) @ ' + kwh + ' kWh', fmtMoney(gross) + '/mo', 'hot');
+  if (c.hh > 0) {
+    out += rline('LESS: HOLD HARMLESS CREDIT (' + c.hhLabel + ')', '−' + fmtMoney(c.hh) + '/mo') +
+      rline('DEFAULT AFTER HOLD HARMLESS CREDIT', fmtMoney(gross - c.hh) + '/mo');
+  }
+  if (c.combined > 0) {
+    out += rline('LESS: BOTH CREDITS COMBINED, ' + c.combinedLabel, '−' + fmtMoney(c.combined) + '/mo') +
+      rline('DEFAULT AFTER BOTH CREDITS, ' + c.combinedLabel, fmtMoney(gross - c.combined) + '/mo');
+  }
+  if (c.hh > 0) {
+    out += '<p class="note">&gt; The state bill credits are CONFIRMED for every Rhode Island household — including ' +
+      'third-party supplier customers — because they sit on the DELIVERY side of the bill ' +
+      '(Tariffs R.I.P.U.C. No. 2304 &amp; No. 2309). They are the same no matter who supplies you, ' +
+      'so supplier savings below stay supply-only and never count them. See WINTER CREDITS.</p>';
+  }
+  return out;
 }
 
 /* PLACEHOLDER LINK — href="#" is inert on purpose.
@@ -365,8 +407,11 @@ function init() {
 
   Promise.all([
     fetch('data/supplier_offers.json').then(r => r.json()),
-    fetch('data/aggregation_towns.json').then(r => r.json())
-  ]).then(([offers, towns]) => {
+    fetch('data/aggregation_towns.json').then(r => r.json()),
+    fetch('data/dated_statements.json').then(r => r.json()).catch(() => null)
+  ]).then(([offers, towns, dated]) => {
+    if (dated && dated.credits) liveCredits = activeCreditsFrom(dated.credits);
+    hideExpiredStatements();
     state.bench = offers.find(o => o.supplier === 'Rhode Island Energy');
     state.offers = offers.filter(o => o.supplier !== 'Rhode Island Energy');
     state.towns = towns;
