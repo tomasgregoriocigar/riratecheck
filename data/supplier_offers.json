@@ -120,23 +120,6 @@
  },
  {
   "availability": "served",
-  "checked_date": "2026-11-21",
-  "early_termination_fee_usd": null,
-  "intro_details": null,
-  "monthly_fee_usd": null,
-  "notes": "VERIFIED LISTING for RI Energy territory (including ZIP 02911) via Empower RI (the RI PUC's official comparison tool), full capture 2026-10-17: Archer Energy, LLC at 15.319 cents/kWh on a 20-month term. Early termination fee, monthly fee, and rate type were NOT shown in the Empower RI table (they live in per-plan detail popups that would not open) - recorded as not confirmed. PART 2 CHECK (2026-10-17, public sources only): no RI retail plan page, contract summary, or terms PDF for Archer could be located publicly - Archer's published terms found online cover its Ohio municipal aggregation programs (which carry no early termination fee), a different product and channel, so no contract field is confirmed for this RI retail offer. Track record: Archer is one of only two suppliers whose RI customers SAVED money vs default on average 2017-2024 (-$275 per Green Energy Consumers/DPUC analysis), but it is small and new (421 RI residential customers in 2024). An earlier advertised-only figure for Archer in RI (utilitiesformyhome 'rates from') coincidentally matched this rate but carried no terms; this Empower RI listing supersedes it. RE-CHECKED 2026-11-21 via Empower RI: rate unchanged at 15.319 cents/kWh, term now listed as 19 months (was 20 in Oct, consistent with roll-down). ETF/monthly/rate type still not shown in Empower table - not confirmed.",
-  "plan_name": null,
-  "rate_cents_per_kwh": 15.319,
-  "rate_type": null,
-  "renewable_pct": null,
-  "source_name": "Empower RI (RI Public Utilities Commission) full comparison table for RI Energy territory, 2026-11-21",
-  "source_url": "https://www.ripuc.ri.gov",
-  "supplier": "Archer Energy",
-  "term_months": 19,
-  "verified": true
- },
- {
-  "availability": "served",
   "checked_date": "2026-10-17",
   "early_termination_fee_usd": null,
   "intro_details": null,
@@ -151,23 +134,6 @@
   "supplier": "CleanChoice Energy",
   "term_months": null,
   "verified": false
- },
- {
-  "availability": "served",
-  "checked_date": "2026-11-21",
-  "early_termination_fee_usd": null,
-  "intro_details": null,
-  "monthly_fee_usd": null,
-  "notes": "VERIFIED LISTING for ZIP 02911 via Empower RI (the RI PUC's official comparison tool), checked 2026-10-17: 17.1 cents/kWh on a 12-month term - slightly ABOVE the 17.029 Last Resort default at any usage. Early termination fee, monthly fee, and rate type were not captured in this pass - not confirmed. RE-CHECKED 2026-11-21 via Empower RI: unchanged at 17.1 cents/kWh, 12-month, 100% renewable.",
-  "plan_name": "100% Renewable",
-  "rate_cents_per_kwh": 17.1,
-  "rate_type": null,
-  "renewable_pct": 100,
-  "source_name": "Empower RI (RI Public Utilities Commission)",
-  "source_url": "https://www.ripuc.ri.gov",
-  "supplier": "Think Energy",
-  "term_months": 12,
-  "verified": true
  },
  {
   "availability": "served",
@@ -252,23 +218,6 @@
   "source_url": "https://mediaserver.ambitenergy.com/Media/Get/1RI351Resi13133ElecVarDS/EN",
   "supplier": "Ambit Energy",
   "term_months": null,
-  "verified": true
- },
- {
-  "availability": "served",
-  "checked_date": "2026-11-21",
-  "early_termination_fee_usd": null,
-  "intro_details": null,
-  "monthly_fee_usd": null,
-  "notes": "VERIFIED LISTING for RI Energy territory (including ZIP 02911) via Empower RI (the RI PUC's official comparison tool), full capture 2026-10-17: Archer Energy, LLC at 15.999 cents/kWh on a 12-month term. Early termination fee, monthly fee, and rate type were NOT shown in the Empower RI table - recorded as not confirmed. PART 2 CHECK (2026-10-17, public sources only): no RI retail plan page, contract summary, or terms PDF for Archer could be located publicly (Archer's published terms cover its Ohio municipal aggregation programs, a different product), so no contract field is confirmed for this offer. Track record: Archer is one of only two suppliers whose RI customers SAVED money vs default on average 2017-2024 (-$275 per Green Energy Consumers/DPUC analysis); small and new (421 RI residential customers in 2024). RE-CHECKED 2026-11-21 via Empower RI: unchanged at 15.999 cents/kWh, 12-month term.",
-  "plan_name": null,
-  "rate_cents_per_kwh": 15.999,
-  "rate_type": null,
-  "renewable_pct": null,
-  "source_name": "Empower RI (RI Public Utilities Commission) full comparison table for RI Energy territory, 2026-10-17",
-  "source_url": "https://www.ripuc.ri.gov",
-  "supplier": "Archer Energy",
-  "term_months": 12,
   "verified": true
  },
  {
