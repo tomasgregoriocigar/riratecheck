@@ -219,5 +219,22 @@
     "supplier": "Think Energy",
     "term_months": 12,
     "verified": true
+  },
+  {
+    "availability": "served",
+    "checked_date": "2026-12-06",
+    "early_termination_fee_usd": null,
+    "intro_details": null,
+    "monthly_fee_usd": null,
+    "notes": "VERIFIED LISTING via Empower RI, checked 2026-12-06: CleanChoice Energy at 13.0 cents/kWh on a 12-month term, 100% renewable - the lowest competitive rate on the Empower RI card as of Dec 5, 2026 (11:55pm card), below the 17.029 Last Resort default by 4.029 cents/kWh. Applied under Tomas' Dec 5, 2026 two-night tripwire rule: the same rate, term and renewable % read on two consecutive Empower RI cards (as of Dec 4, 2026 11:55pm and Dec 5, 2026 11:55pm), after the figure moved -18.7% from its prior live advertised-only value of 15.99 cents/kWh (checked 2026-10-17, no term; that stale entry was removed by the 45-day expiry on Dec 5, 2026). Empower RI's plan details state this web-exclusive pricing is available for new customers only for a limited time. Plan name, rate type, early termination fee, and monthly fee are not confirmed - recorded as not confirmed. Renewable: Empower RI lists this offer as exceeding state-mandated renewable energy standards, at 100% renewable.",
+    "plan_name": null,
+    "rate_cents_per_kwh": 13.0,
+    "rate_type": null,
+    "renewable_pct": 100,
+    "source_name": "Empower RI (RI Public Utilities Commission) rate card, 2026-12-06",
+    "source_url": "https://www.ripuc.ri.gov",
+    "supplier": "CleanChoice Energy",
+    "term_months": 12,
+    "verified": true
   }
 ]
