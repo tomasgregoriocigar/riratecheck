@@ -206,23 +206,6 @@
   {
     "availability": "served",
     "checked_date": "2026-12-18",
-    "early_termination_fee_usd": null,
-    "intro_details": null,
-    "monthly_fee_usd": null,
-    "notes": "VERIFIED LISTING via Empower RI (the RI PUC's official comparison tool), checked 2026-12-18: Major Energy Electric Services, LLC at 13.99 cents/kWh on a 9-month term. Major Energy returns to the Empower RI card (as of Dec 17, 2026 11:55pm) after its offers were removed from this dataset on 2026-12-15, when they had disappeared from the Empower RI card. This rate/term combination has no prior live value in this dataset, so the 10% tripwire does not apply. Empower RI's plan-details text for this offer states: a great choice for new customers to lock in a fixed rate, with no monthly service fee and no early termination fee. Plan name, rate type, early termination fee, and monthly fee are recorded as not confirmed: the Major Energy contract confirmation on file (2026-10-17, from the supplier's own published materials) covers its 12-month residential fixed product, and that pattern is not assumed for this 9-month term. Renewable: Empower RI lists this offer as meeting state-mandated renewable energy standards (no additional renewable percentage published). No RI track-record figure in our data for Major Energy.",
-    "plan_name": null,
-    "rate_cents_per_kwh": 13.99,
-    "rate_type": null,
-    "renewable_pct": null,
-    "source_name": "Empower RI (RI Public Utilities Commission) rate card, 2026-12-18",
-    "source_url": "https://www.ripuc.ri.gov",
-    "supplier": "Major Energy",
-    "term_months": 9,
-    "verified": true
-  },
-  {
-    "availability": "served",
-    "checked_date": "2026-12-18",
     "early_termination_fee_usd": 0,
     "intro_details": null,
     "monthly_fee_usd": 0,
